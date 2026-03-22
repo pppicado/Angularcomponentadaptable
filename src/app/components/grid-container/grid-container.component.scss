@@ -1,0 +1,10 @@
+.grid-wrapper {
+  display: grid;
+  width: 100%;
+  gap: 0; // We keep gap to 0 so cells abut exactly.
+  box-sizing: border-box;
+
+  /* We use an internal variable just for display */
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: var(--grid-row-height);
+}

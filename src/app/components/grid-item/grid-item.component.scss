@@ -1,0 +1,37 @@
+:host {
+  display: block; // It's a grid item, must be a block
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  // We want the generic container to handle the background transition
+  transition: background 0.3s ease, opacity 0.3s ease;
+
+  &.has-frame {
+    /* If there is a frame image, we use border-image.
+       Adjust border-image-slice based on the exact needs (e.g., 30 or 33%).
+       For now, using a general slice value.
+    */
+    border-style: solid;
+    border-width: 15px; // Depending on the frame image thickness
+    border-image-slice: 30 fill;
+    border-image-repeat: round;
+  }
+
+  &.is-inactive {
+    pointer-events: none; // Disable interactions if inactive
+    opacity: 0.6;
+  }
+}
+
+.item-wrapper {
+  // Use flex to center the content within the space
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center; // Default to center
+  justify-content: center; // Default to center
+  overflow: hidden; // Ensure contents stay inside their cell
+}

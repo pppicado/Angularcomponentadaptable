@@ -1,0 +1,13 @@
+<div #gridWrapper class="grid-wrapper"
+     [style.gridTemplateColumns]="'repeat(' + columns + ', 1fr)'"
+     [style.gridAutoRows]="gridAutoRows">
+
+  <ng-container *ngFor="let config of configs">
+    <ng-container *ngIf="config.visible !== false">
+      <app-grid-item
+        [config]="config"
+        (componentEvent)="handleComponentEvent($event)">
+      </app-grid-item>
+    </ng-container>
+  </ng-container>
+</div>
